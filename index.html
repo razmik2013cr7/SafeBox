@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeBox - Դպրոցական Աջակցության Հարթակ</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --red-alert: #e74c3c;
+            --yellow-alert: #f1c40f;
+            --green-alert: #2ecc71;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eaeeed;
+            padding-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .anonymous-note {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #357abd;
+        }
+
+        .help-card {
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 15px;
+        }
+
+        .help-card h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #34495e;
+        }
+
+        .help-card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .hotline {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: var(--red-alert);
+            text-decoration: none;
+        }
+
+        .response-badge {
+            background-color: #e8f8f5;
+            color: #117a65;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <header>
+        <div class="logo">📦 SafeBox</div>
+        <div class="tagline">Քո անվտանգ և անանուն ձայնը դպրոցում</div>
+    </header>
+
+    <div id="successNotice" class="success-message">
+        ✓ Ձեր հաղորդագրությունն անանուն կերպով ուղարկվեց դպրոցի հոգեբանին:
+    </div>
+
+    <section>
+        <h2>Հայտնել խնդրի կամ առաջարկի մասին</h2>
+        
+        <form id="safeboxForm" action="https://formspree.io/f/xaqkdaqz" method="POST">
+            
+            <div class="form-group">
+                <label for="category">Ընտրեք հաղորդագրության տեսակը</label>
+                <select id="category" name="Տեսակը" required>
+                    <option value="" disabled selected>Ընտրել...</option>
+                    <option value="🔴 Կարմիր քարտ (Շտապ օգնություն)">🔴 Ինձ շտապ օգնություն է պետք (Բուլինգ / Վտանգ)</option>
+                    <option value="🟡 Դեղին քարտ (Մտահոգություն)">🟡 Ունեմ մտահոգություն, որի մասին ուզում եմ խոսել</option>
+                    <option value="🟢 Կանաչ քարտ (Առաջարկ)">🟢 Ունեմ առաջարկ դպրոցի կյանքը բարելավելու համար</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Նկարագրեք իրավիճակը</label>
+                <textarea id="message" name="Հաղորդագրություն" placeholder="Գրեք այստեղ..." required></textarea>
+            </div>
+
+            <div class="anonymous-note">
+                🔒 <b>Անանուն հայտ:</b> Ձեր անունը կամ էլ. հասցեն չեն գրանցվում:
+            </div>
+
+            <button type="submit">Ուղարկել հաղորդագրությունը</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Ինքնօգնության բաժին</h2>
+        <div class="help-card">
+            <h3>Ի՞նչ անել սթրեսի կամ տագնապի դեպքում</h3>
+            <p>Դանդաղ շնչեք՝ 4 վայրկյան ներշնչում, 4 վայրկյան արտաշնչում: Հիշեք, որ դուք մենակ չեք:</p>
+        </div>
+        <div class="help-card">
+            <h3>Հոգեբանական աջակցության թեժ գծեր</h3>
+            <p>Եթե ունեք անհապաղ խոսելու կարիք.</p>
+            <a href="tel:077508383" class="hotline">📞 077508383 Անի</a>
+            <a href="tel:077249945" class="hotline">📞 077249945 Դիանա</a>
+            <a href="tel:077210317" class="hotline">📞 077210317 Թամարա</a>
+        </div>
+    </section>
+
+    <section>
+        <div class="response-badge">
+            ⚡ <b>Արագ արձագանք.</b> Ձեր հաղորդագրությունն անմիջապես ստանում է դպրոցի պատասխանատու հոգեբանը:
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const form = document.getElementById('safeboxForm');
+    const successNotice = document.getElementById('successNotice');
+
+    form.addEventListener('submit', async function(event) {
+        event.preventDefault(); // Կանխում է էջի վերաբեռնումը
+        
+        const formData = new FormData(form);
+        
+        // Ուղարկում է տվյալները Formspree-ին հետնաբեմում (AJAX)
+        const response = await fetch(form.action, {
+            method: form.method,
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            successNotice.style.display = 'block'; // Ցույց է տալիս հաջողության նշանը
+            form.reset(); // Մաքրում է դաշտերը
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            alert('Ուղղման խնդիր առաջացավ: Խնդրում ենք կրկին փորձել:');
+        }
+    });
+</script>
+
+</body>
+</html>
